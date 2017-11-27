@@ -1,8 +1,8 @@
 Welcome to the zhuangtao97.github.io wiki!
 ### ios crash分析
-# 1，找到已经发布版本的 appName.app appName.app.dSYM(在archive中show in finde，显示包内容，可以找到.app  .dSYM文件)以及crash文件，crash文件可以通过应用程序崩溃是上传服务器，如果集成了三方服务也可以通过第三方平台获取。
+#### 1，找到已经发布版本的 appName.app appName.app.dSYM(在archive中show in finde，显示包内容，可以找到.app  .dSYM文件)以及crash文件，crash文件可以通过应用程序崩溃是上传服务器，如果集成了三方服务也可以通过第三方平台获取。
 
-# 2，保证.app  .dSYM .crash文件的UUID一致。验证方式：
+#### 2，保证.app  .dSYM .crash文件的UUID一致。验证方式：
 dwarfdump —uuid appName.app/appName（查询二进制的UUID）
 >示例：
 zhuangtaodeMacBook-Pro-2:crash zhuangtao$ dwarfdump --uuid dyxy.app/dyxy
@@ -22,8 +22,8 @@ UUID: E333BC24-ABEA-300A-AC7F-10A2C0D4EDC7 (arm64)
 0x000000018bc76000 - 0x000000018bc9afff libsystem_kernel.dylib arm64  <98ea0e581e203a67a8436a5bbba44e35> /usr/lib/system/libsystem_kernel.dylib
 0x000000018bd5a000 - 0x000000018bd63fff libsystem_pthread.dylib arm64  <a9496f189b713c25962a892a4b055b2b> /usr/lib/system/libsystem_pthread.dylib
 0x000000018cb6e000 - 0x000000018ceeffff CoreFoundation arm64  <719044f95fe23ee0ab14504def42b100> 
-#3，以上准备工作做完以后，在xcode中找到symbolicatecrash。目录在/Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/Resources/symbolicatecrash（xcode9.1）如果没有，执行：find /Applications/Xcode.app -name symbolicatecrash -type f 找到symbolicatecrash的路径。
+#### 3，以上准备工作做完以后，在xcode中找到symbolicatecrash。目录在/Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/Resources/symbolicatecrash（xcode9.1）如果没有，执行：find /Applications/Xcode.app -name symbolicatecrash -type f 找到symbolicatecrash的路径。
 ,copy出来放到你操作的任意文件夹下。
-#4，配置symbolicatecrash执行环境：在Terminal中执行  export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer/
-#5 cd到你放置symbolicatecrash的目录下，执行 ./symbolicatecrash crash.crash(注意路径) appName.app.dSYM > crash.log.
-#6 ok ，可以在crash.log 中看到符号化过后的crash日志了，可以看到具体crash的方法名和具体的行数
+#### 4，配置symbolicatecrash执行环境：在Terminal中执行  export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer/
+#### 5 cd到你放置symbolicatecrash的目录下，执行 ./symbolicatecrash crash.crash(注意路径) appName.app.dSYM > crash.log.
+#### 6 ok ，可以在crash.log 中看到符号化过后的crash日志了，可以看到具体crash的方法名和具体的行数
