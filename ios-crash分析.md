@@ -4,16 +4,16 @@ Welcome to the zhuangtao97.github.io wiki!
 
 #### 2，保证.app  .dSYM .crash文件的UUID一致。验证方式：
     dwarfdump —uuid appName.app/appName（查询二进制的UUID）
-> 示例：
+ #### 示例：
     zhuangtaodeMacBook-Pro-2:crash zhuangtao$ dwarfdump --uuid dyxy.app/dyxy
     UUID: 909F7736-D208-3898-9F04-A9E0A6B46011 (armv7) 
     UUID: E333BC24-ABEA-300A-AC7F-10A2C0D4EDC7 (arm64)
->查看xx.app.dSYM文件的uuid的方法，在terminal中输入命令：
+#### 查看xx.app.dSYM文件的uuid的方法，在terminal中输入命令：
     dwarfdump —uuid appName.app.dSYM
     UUID: 909F7736-D208-3898-9F04-A9E0A6B46011 (armv7) 
     UUID: E333BC24-ABEA-300A-AC7F-10A2C0D4EDC7 (arm64) 
->.crash 文件的UUID即是 Binary Images:中第一行<>中的UUID e333bc24abea300aac7f10a2c0d4edc7
->Binary Images:
+#### .crash 文件的UUID即是 Binary Images:中第一行<>中的UUID e333bc24abea300aac7f10a2c0d4edc7
+#### Binary Images:
 0x00000001000b8000 - 0x00000001003ebfff dyxy arm64  <e333bc24abea300aac7f10a2c0d4edc7> /var/containers/Bundle/Application/CA5AB4C2-CC86-4ED5-80B0-13D776F710B0/dyxy.app/dyxy
 0x000000018b6d4000 - 0x000000018b6f0fff libc++abi.dylib arm64  <5dc5ba28cfa43f838099049d17ba9ec6> /usr/lib/libc++abi.dylib
 0x000000018b6f4000 - 0x000000018bad1fff libobjc.A.dylib arm64  <85f3b59b96243690b138ce96e663bf4b> /usr/lib/libobjc.A.dylib
